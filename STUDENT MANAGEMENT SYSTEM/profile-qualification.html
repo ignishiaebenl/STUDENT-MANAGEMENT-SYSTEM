@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ScholarHub - Qualification</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        display: flex;
+    }
+
+    
+    .sidebar {
+        width: 250px;
+        background: #ffffff;
+        height: 100vh;
+        padding-top: 20px;
+        box-shadow: 2px 0px 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar h2 {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 12px 20px;
+        color: black;
+        text-decoration: none;
+        font-size: 16px;
+        margin: 5px 0;
+        border-radius: 8px;
+    }
+
+    .sidebar a:hover,
+    .active {
+        background: #dcdcdc;
+    }
+
+    
+    .content {
+        flex: 1;
+        padding: 30px;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        width: 70%;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input[type="text"], input[type="file"] {
+        padding: 8px;
+        margin: 8px;
+        width: 60%;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        padding: 8px 14px;
+        margin-left: 10px;
+        border: none;
+        background: #666;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #444;
+    }
+
+    .course-box {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f0f0f0;
+        border-radius: 10px;
+    }
+
+</style>
+</head>
+<body>
+
+
+<div class="sidebar">
+    <h2>ScholarHub</h2>
+    
+    <a href="student.html">Profile Info</a>
+    <a href="profile-qualification.html" class="active">Qualification</a>
+   
+   
+</div>
+
+
+<div class="content">
+    <h2>Skills & Completed Courses</h2>
+
+    <div class="card">
+        <h3>Add New Course</h3>
+
+        <input type="text" id="courseName" placeholder="Eg: Python Basics" />
+        <input type="file" id="certificate" />
+        <button onclick="addCourse()">Add Course</button>
+
+        <h3 style="margin-top:30px;">Completed Courses</h3>
+        <div id="courseList" class="course-box"></div>
+    </div>
+</div>
+
+<script>
+    function addCourse() {
+    
+    let userJson = localStorage.getItem("loggedInUser");
+    if (!userJson) { alert("Please login first!"); return; }
+    
+    let user = JSON.parse(userJson);
+    let username = user.username; 
+
+    let courseName = document.getElementById("courseName").value;
+    let fileInput = document.getElementById("certificate"); 
+    let file = fileInput.files[0]; 
+
+    if (!courseName || !file) {
+        alert("Please enter course name and upload certificate!");
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function () {
+        let newCourse = {
+            name: courseName,
+            fileName: file.name,       
+            certificate: reader.result 
+        };
+
+        let studentCourses = JSON.parse(localStorage.getItem("courses_" + username)) || [];
+        studentCourses.push(newCourse);
+
+        localStorage.setItem("courses_" + username, JSON.stringify(studentCourses));
+
+        alert("Course added successfully!");
+        
+       
+        document.getElementById("courseName").value = "";
+        fileInput.value = "";
+        
+        loadCourses(); 
+    };
+
+    reader.readAsDataURL(file);
+}
+
+function loadCourses() {
+    let userJson = localStorage.getItem("loggedInUser");
+    if (!userJson) return;
+
+    let user = JSON.parse(userJson);
+    let username = user.username;
+
+    let listDiv = document.getElementById("courseList");
+    listDiv.innerHTML = "";
+
+    let courses = JSON.parse(localStorage.getItem("courses_" + username)) || [];
+
+    if (courses.length === 0) {
+        listDiv.innerHTML = "<p class='text-muted'>No courses added yet.</p>";
+        return;
+    }
+
+    courses.forEach((c, index) => {
+        listDiv.innerHTML += `
+            <div class="card mb-3 p-3 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">${c.name}</h5>
+                        <small class="text-muted">${c.fileName}</small>
+                    </div>
+                    <div>
+                        <a href="${c.certificate}" target="_blank" class="btn btn-sm btn-primary me-1">
+                            View
+                        </a>
+
+                        <a href="${c.certificate}" download="${c.fileName}" class="btn btn-sm btn-success me-1">
+                            Download
+                        </a>
+
+                        <button onclick="deleteCourse(${index})" class="btn btn-sm btn-danger">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function deleteCourse(index) {
+    if(!confirm("Are you sure you want to delete this course?")) return;
+
+    let user = JSON.parse(localStorage.getItem("loggedInUser"));
+    let username = user.username;
+    
+    let courses = JSON.parse(localStorage.getItem("courses_" + username)) || [];
+    
+    
+    courses.splice(index, 1);
+    
+    
+    localStorage.setItem("courses_" + username, JSON.stringify(courses));
+    
+    loadCourses(); 
+}
+
+
+loadCourses();
+    function addCourse() {
+        let name = document.getElementById("courseName").value;
+        if(name.trim()===""){
+            alert("Enter course name!");
+            return;
+        }
+
+        let list = document.getElementById("courseList");
+        let div = document.createElement("div");
+        div.innerHTML = `${name}`;
+        div.style.padding = "5px";
+
+        list.appendChild(div);
+        document.getElementById("courseName").value = "";
+    }
+</script>
+
+</body>
+</html>

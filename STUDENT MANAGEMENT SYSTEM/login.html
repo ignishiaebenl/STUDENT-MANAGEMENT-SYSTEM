@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Login | Student Management System</title>
+
+<link rel="stylesheet" href="st.css">
+</head>
+
+<body>
+<div class="login-container">  <div class="login-image">
+    
+  <h1>Login</h1>
+
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Username" required />
+    <br><br><input type="password" id="password" placeholder="Password" required />
+
+    <select id="role">
+      <option value="student">Student</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p id="loginMsg"></p>
+</div>
+
+<script>
+
+const users = [
+   { username: "admin", password: "admin123", role: "admin" },
+  { username: "jeeva", password: "1234", role: "student" },
+  { username: "ignishia", password: "1234", role: "student" },
+  { username: "jeevitha", password: "1234", role: "student" },
+  { username: "aayush", password: "1234", role: "student" },
+  { username: "kannan", password: "1234", role: "student" },
+  { username: "vedha", password: "1234", role: "student" },
+  { username: "kanniha", password: "1234", role: "student" },
+  { username: "kanishka", password: "1234", role: "student" },
+  { username: "dhanisha", password: "1234", role: "student" },
+  { username: "srinithi", password: "1234", role: "student" },
+  { username: "bhoomika", password: "1234", role: "student" },
+  { username: "suganthani", password: "1234", role: "student" },
+  { username: "vijay", password: "1234", role: "student" },
+  { username: "anjel", password: "1234", role: "student" },
+  { username: "subha", password: "1234", role: "student" },
+  { username: "nehasree", password: "1234", role: "student" },
+  { username: "charmee", password: "1234", role: "student" },
+  { username: "preshaa", password: "1234", role: "student" },
+
+
+];
+
+
+document.getElementById("loginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const username = document.getElementById("username").value.trim().toLowerCase();
+  const password = document.getElementById("password").value.trim();
+  const role = document.getElementById("role").value;
+
+  const user = users.find(
+    u => u.username === username && u.password === password && u.role === role
+  );
+
+  const msg = document.getElementById("loginMsg");
+
+  if (user) {
+    localStorage.setItem("loggedInUser", username);
+    msg.textContent = "Login successful! Redirecting...";
+    msg.style.color = "lime";
+
+    setTimeout(() => {
+      window.location.href = role === "admin" ? "admin.html" : "student.html";
+    }, 1000);
+  } else {
+    msg.textContent = "❌ Invalid username, password, or role!";
+    msg.style.color = "red";
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student - Semester Result</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    background: #eef1f5;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.sidebar {
+    width: 250px;
+    background: #343a40;
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.sidebar .nav-link {
+    color: white;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .active {
+    background: #0d6efd;
+}
+
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+.result-box {
+    width: 95%;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: black;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.table th {
+    background: black;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="sidebar">
+    <h2>Student Panel</h2>
+
+    <a href="student.html" class="nav-link">Profile</a>
+   
+</div>
+
+<!-- Content -->
+<div class="content">
+    <div class="result-box">
+
+        <h2>End Semester Examination Results</h2>
+
+        <h4 id="studentName" class="text-center mb-4"></h4>
+
+        <div class="table-responsive">
+            <table class="table table-bordered text-center" id="resultTable">
+                <thead>
+                    <tr>
+                        <th>Subject Code</th>
+                        <th>Subject</th>
+                        <th>Internal Marks</th>
+                        <th>External Marks</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <h4 class="text-center mt-4">
+            SGPA: <span id="sgpa" style="font-weight: bold;"></span>
+        </h4>
+
+    </div>
+</div>
+
+<script>
+
+let username = localStorage.getItem("loggedInUser");
+
+
+let results = [
+    {
+        username: "jeeva",
+        name: "Jeeva Kumar",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 45, external: 40 },
+            { code: "CS102", name: "Data Structures", internal: 42, external: 38 },
+            { code: "CS103", name: "DBMS", internal: 48, external: 44 },
+            { code: "CS104", name: "Computer Networks", internal: 40, external: 35 }
+        ]
+    },
+
+    {
+        username: "ignishia",
+        name: "Ignishia Priya",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 48, external: 44 },
+            { code: "CS102", name: "Data Structures", internal: 49, external: 47 },
+            { code: "CS103", name: "DBMS", internal: 50, external: 48 },
+            { code: "CS104", name: "Computer Networks", internal: 45, external: 40 }
+        ]
+    },
+
+    {
+        username: "jeevitha",
+        name: "Jeevitha R",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 40, external: 32 },
+            { code: "CS102", name: "Data Structures", internal: 38, external: 30 },
+            { code: "CS103", name: "DBMS", internal: 35, external: 33 },
+            { code: "CS104", name: "Computer Networks", internal: 42, external: 38 }
+        ]
+    },
+
+    {
+        username: "aayush",
+        name: "Aayush Raj",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 44, external: 36 },
+            { code: "CS102", name: "Data Structures", internal: 40, external: 34 },
+            { code: "CS103", name: "DBMS", internal: 45, external: 39 },
+            { code: "CS104", name: "Computer Networks", internal: 43, external: 37 }
+        ]
+    },
+
+    {
+        username: "kannan",
+        name: "Kannan M",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 46, external: 41 },
+            { code: "CS102", name: "Data Structures", internal: 44, external: 38 },
+            { code: "CS103", name: "DBMS", internal: 47, external: 42 },
+            { code: "CS104", name: "Computer Networks", internal: 40, external: 35 }
+        ]
+    },
+
+    {
+        username: "vedha",
+        name: "Vedha Lakshmi",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 49, external: 46 },
+            { code: "CS102", name: "Data Structures", internal: 48, external: 45 },
+            { code: "CS103", name: "DBMS", internal: 47, external: 44 },
+            { code: "CS104", name: "Computer Networks", internal: 46, external: 42 }
+        ]
+    },
+
+    {
+        username: "kanniha",
+        name: "Kanniha S",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 38, external: 33 },
+            { code: "CS102", name: "Data Structures", internal: 35, external: 30 },
+            { code: "CS103", name: "DBMS", internal: 37, external: 32 },
+            { code: "CS104", name: "Computer Networks", internal: 39, external: 34 }
+        ]
+    },
+
+    {
+        username: "kanishka",
+        name: "Kanishka Devi",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 47, external: 42 },
+            { code: "CS102", name: "Data Structures", internal: 46, external: 40 },
+            { code: "CS103", name: "DBMS", internal: 44, external: 39 },
+            { code: "CS104", name: "Computer Networks", internal: 42, external: 38 }
+        ]
+    },
+
+    {
+        username: "dhanisha",
+        name: "Dhanisha P",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 50, external: 48 },
+            { code: "CS102", name: "Data Structures", internal: 49, external: 47 },
+            { code: "CS103", name: "DBMS", internal: 46, external: 44 },
+            { code: "CS104", name: "Computer Networks", internal: 48, external: 45 }
+        ]
+    },
+
+    {
+        username: "srinithi",
+        name: "Srinithi R",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 42, external: 35 },
+            { code: "CS102", name: "Data Structures", internal: 40, external: 33 },
+            { code: "CS103", name: "DBMS", internal: 38, external: 32 },
+            { code: "CS104", name: "Computer Networks", internal: 41, external: 36 }
+        ]
+    },
+
+    {
+        username: "bhoomika",
+        name: "Bhoomika Shree",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 46, external: 41 },
+            { code: "CS102", name: "Data Structures", internal: 44, external: 39 },
+            { code: "CS103", name: "DBMS", internal: 45, external: 40 },
+            { code: "CS104", name: "Computer Networks", internal: 43, external: 38 }
+        ]
+    },
+
+    {
+        username: "suganthani",
+        name: "Suganthani M",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 41, external: 34 },
+            { code: "CS102", name: "Data Structures", internal: 39, external: 32 },
+            { code: "CS103", name: "DBMS", internal: 37, external: 33 },
+            { code: "CS104", name: "Computer Networks", internal: 40, external: 36 }
+        ]
+    },
+
+    {
+        username: "vijay",
+        name: "Vijay R",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 37, external: 30 },
+            { code: "CS102", name: "Data Structures", internal: 35, external: 28 },
+            { code: "CS103", name: "DBMS", internal: 34, external: 27 },
+            { code: "CS104", name: "Computer Networks", internal: 36, external: 30 }
+        ]
+    },
+
+    {
+        username: "anjel",
+        name: "Anjel Catherine",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 49, external: 45 },
+            { code: "CS102", name: "Data Structures", internal: 47, external: 43 },
+            { code: "CS103", name: "DBMS", internal: 48, external: 44 },
+            { code: "CS104", name: "Computer Networks", internal: 45, external: 41 }
+        ]
+    },
+
+    {
+        username: "subha",
+        name: "Subha Lakshmi",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 43, external: 37 },
+            { code: "CS102", name: "Data Structures", internal: 41, external: 34 },
+            { code: "CS103", name: "DBMS", internal: 40, external: 33 },
+            { code: "CS104", name: "Computer Networks", internal: 42, external: 36 }
+        ]
+    },
+
+    {
+        username: "nehasree",
+        name: "Neha Sree",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 50, external: 48 },
+            { code: "CS102", name: "Data Structures", internal: 49, external: 46 },
+            { code: "CS103", name: "DBMS", internal: 48, external: 45 },
+            { code: "CS104", name: "Computer Networks", internal: 50, external: 47 }
+        ]
+    },
+
+    {
+        username: "charmee",
+        name: "Charmee V",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 46, external: 42 },
+            { code: "CS102", name: "Data Structures", internal: 45, external: 41 },
+            { code: "CS103", name: "DBMS", internal: 44, external: 40 },
+            { code: "CS104", name: "Computer Networks", internal: 43, external: 38 }
+        ]
+    },
+
+    {
+        username: "preshaa",
+        name: "Preshaa Devi",
+        subjects: [
+            { code: "CS101", name: "Programming in C", internal: 42, external: 36 },
+            { code: "CS102", name: "Data Structures", internal: 40, external: 34 },
+            { code: "CS103", name: "DBMS", internal: 38, external: 33 },
+            { code: "CS104", name: "Computer Networks", internal: 41, external: 35 }
+        ]
+    }
+];
+
+
+
+
+let student = results.find(s => s.username === username);
+
+
+
+document.getElementById("studentName").textContent = student.name;
+
+
+
+let tbody = document.querySelector("#resultTable tbody");
+tbody.innerHTML = "";
+
+let totalSGPA = 0;
+let subjectCount = student.subjects.length;
+
+student.subjects.forEach(sub => {
+    let total = sub.internal + sub.external;
+    let grade = "";
+    let gp = 0;
+
+    if (total >= 90) { grade = "O"; gp = 10; }
+    else if (total >= 80) { grade = "A+"; gp = 9; }
+    else if (total >= 70) { grade = "A"; gp = 8; }
+    else if (total >= 60) { grade = "B+"; gp = 7; }
+    else if (total >= 50) { grade = "B"; gp = 6; }
+    else { grade = "RA"; gp = 0; }
+
+    totalSGPA += gp;
+
+    let row = `
+        <tr>
+            <td>${sub.code}</td>
+            <td>${sub.name}</td>
+            <td>${sub.internal}</td>
+            <td>${sub.external}</td>
+            <td>${total}</td>
+            <td>${grade}</td>
+        </tr>
+    `;
+    tbody.innerHTML += row;
+});
+
+
+
+document.getElementById("sgpa").textContent = (totalSGPA / subjectCount).toFixed(2);
+
+</script>
+
+</body>
+</html>

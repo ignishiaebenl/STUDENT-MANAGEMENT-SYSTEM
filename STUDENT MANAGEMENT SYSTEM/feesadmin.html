@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Fees Management</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { margin: 0; padding: 0; display: flex; background: #eef1f5; font-family: "Segoe UI", sans-serif; }
+.sidebar { width: 300px; background: #ffffff; border-right: 1px solid #ccc; padding: 20px; height: 100vh; }
+.sidebar h2 { text-align: center; margin-bottom: 25px; font-weight: bold; }
+.menu-title { font-weight: bold; font-size: 18px; margin-top: 18px; background: #e9ecef; padding: 10px; border-radius: 8px; cursor: pointer; }
+.menu-title:hover { background: black; color: white; }
+.submenu div { margin-top: 10px; padding: 10px; background: #f7f7f7; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+.submenu div:hover { background: gray; color: white; }
+.content { flex: 1; padding: 30px; }
+.container-box { width: 98%; background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 4px 18px rgba(0,0,0,0.1); }
+h2 { text-align: center; color: black; font-weight: 700; }
+.search-box { max-width: 350px; margin-bottom: 20px; }
+.badge-paid { background: #28a745; padding: 6px 12px; color: white; border-radius: 4px; }
+.badge-pending { background: #dc3545; padding: 6px 12px; color: white; border-radius: 4px; }
+.table th { background: black !important; color: #fff !important; }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <div class="menu-title">Student Management</div>
+    <div class="submenu">
+        <div onclick="window.location.href='admin.html'">All Students</div> 
+        <div onclick="window.location.reload()">Fees Management</div>
+    </div>
+</div>
+
+<div class="content">
+    <div class="container-box">
+        <h2>Admin - Fees Management</h2>
+        <input type="text" id="search" class="form-control search-box" placeholder="🔍 Search Student..." onkeyup="searchStudent()">
+
+        <div class="table-responsive mt-3">
+            <table class="table table-bordered table-striped text-center" id="feesTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Total Fees</th>
+                        <th>Paid</th>
+                        <th>Pending</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="updateModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Update Fees</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h5 id="studentName"></h5>
+        <p class="text-muted small">Total Fee: ₹<span id="displayTotal"></span></p>
+        <label>Enter Total Paid Amount:</label>
+        <input type="number" id="newPaid" class="form-control mt-2">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success" onclick="saveUpdate()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+const defaultData = [
+  { id: 1, name: "Jeeva Kumar", username: "jeeva", semesterFees: { total: 20000, paid: 15000, due: "2025-12-15" }, otherFees: { total: 5000, paid: 2000, due: "2025-12-20" }, upiID: "jeeva@upi" },
+  { id: 2, name: "Ignishia Priya", username: "ignishia", semesterFees: { total: 18000, paid: 18000, due: "2025-11-30" }, otherFees: { total: 4000, paid: 4000, due: "2025-12-05" }, upiID: "ignishia@upi" },
+  { id: 3, name: "Jeevitha R", username: "jeevitha", semesterFees: { total: 22000, paid: 15000, due: "2025-12-18" }, otherFees: { total: 6000, paid: 3500, due: "2025-12-22" }, upiID: "jeevitha@upi" },
+  { id: 4, name: "Aayush Raj", username: "aayush", semesterFees: { total: 25000, paid: 20000, due: "2025-12-10" }, otherFees: { total: 4500, paid: 2500, due: "2025-12-15" }, upiID: "aayush@upi" },
+  { id: 5, name: "Kannan M", username: "kannan", semesterFees: { total: 20000, paid: 20000, due: "2025-12-12" }, otherFees: { total: 5000, paid: 5000, due: "2025-12-18" }, upiID: "kannan@upi" },
+  { id: 6, name: "Vedha Lakshmi", username: "vedha", semesterFees: { total: 21000, paid: 12000, due: "2025-12-20" }, otherFees: { total: 3000, paid: 1000, due: "2025-12-25" }, upiID: "vedha@upi" },
+  { id: 7, name: "Kanniha S", username: "kanniha", semesterFees: { total: 18000, paid: 18000, due: "2025-12-14" }, otherFees: { total: 4000, paid: 2000, due: "2025-12-18" }, upiID: "kanniha@upi" },
+  { id: 8, name: "Kanishka Devi", username: "kanishka", semesterFees: { total: 23000, paid: 15000, due: "2025-12-16" }, otherFees: { total: 5000, paid: 3000, due: "2025-12-21" }, upiID: "kanishka@upi" },
+  { id: 9, name: "Dhanisha P", username: "dhanisha", semesterFees: { total: 20000, paid: 15000, due: "2025-12-17" }, otherFees: { total: 4500, paid: 2500, due: "2025-12-22" }, upiID: "dhanisha@upi" },
+  { id: 10, name: "Srinithi R", username: "srinithi", semesterFees: { total: 21000, paid: 21000, due: "2025-12-12" }, otherFees: { total: 4000, paid: 4000, due: "2025-12-18" }, upiID: "srinithi@upi" },
+  { id: 11, name: "Bhoomika Shree", username: "bhoomika", semesterFees: { total: 22000, paid: 15000, due: "2025-12-15" }, otherFees: { total: 5000, paid: 3000, due: "2025-12-20" }, upiID: "bhoomika@upi" },
+  { id: 12, name: "Suganthani M", username: "suganthani", semesterFees: { total: 20000, paid: 18000, due: "2025-12-14" }, otherFees: { total: 4500, paid: 2000, due: "2025-12-19" }, upiID: "suganthani@upi" },
+  { id: 13, name: "Vijay R", username: "vijay", semesterFees: { total: 24000, paid: 20000, due: "2025-12-13" }, otherFees: { total: 5000, paid: 4000, due: "2025-12-18" }, upiID: "vijay@upi" },
+  { id: 14, name: "Anjel Catherine", username: "anjel", semesterFees: { total: 21000, paid: 15000, due: "2025-12-16" }, otherFees: { total: 4000, paid: 2500, due: "2025-12-21" }, upiID: "anjel@upi" },
+  { id: 15, name: "Subha Lakshmi", username: "subha", semesterFees: { total: 20000, paid: 20000, due: "2025-12-12" }, otherFees: { total: 4500, paid: 4500, due: "2025-12-18" }, upiID: "subha@upi" },
+  { id: 16, name: "Neha Sree", username: "nehasree", semesterFees: { total: 22000, paid: 18000, due: "2025-12-15" }, otherFees: { total: 5000, paid: 3000, due: "2025-12-20" }, upiID: "nehasree@upi" },
+  { id: 17, name: "Charmee V", username: "charmee", semesterFees: { total: 20000, paid: 15000, due: "2025-12-17" }, otherFees: { total: 4000, paid: 2000, due: "2025-12-22" }, upiID: "charmee@upi" },
+  { id: 18, name: "Preshaa Devi", username: "preshaa", semesterFees: { total: 21000, paid: 20000, due: "2025-12-14" }, otherFees: { total: 4500, paid: 4000, due: "2025-12-19" }, upiID: "preshaa@upi" }
+];
+
+
+if (!localStorage.getItem("schoolFeesData")) {
+    localStorage.setItem("schoolFeesData", JSON.stringify(defaultData));
+}
+
+
+let students = JSON.parse(localStorage.getItem("schoolFeesData"));
+
+function renderTable() {
+    const tbody = document.querySelector("#feesTable tbody");
+    tbody.innerHTML = "";
+
+    students.forEach(s => {
+        
+        let totalFees = s.semesterFees.total + s.otherFees.total;
+        let totalPaid = s.semesterFees.paid + s.otherFees.paid;
+        let pending = totalFees - totalPaid;
+
+        let badge = pending <= 0 
+            ? `<span class="badge-paid">Paid</span>` 
+            : `<span class="badge-pending">Pending</span>`;
+
+        let row = `
+        <tr>
+            <td>${s.id}</td>
+            <td>${s.name}</td>
+            <td>₹${totalFees}</td>
+            <td>₹${totalPaid}</td>
+            <td>₹${pending}</td>
+            <td>${badge}</td>
+            <td>
+                <button class="btn btn-sm btn-primary" onclick="openModal(${s.id})">Update</button>
+            </td>
+        </tr>`;
+        tbody.innerHTML += row;
+    });
+}
+
+function searchStudent() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let rows = document.querySelectorAll("#feesTable tbody tr");
+    rows.forEach(row => {
+        let name = row.children[1].textContent.toLowerCase();
+        row.style.display = name.includes(input) ? "" : "none";
+    });
+}
+
+let selectedID = null;
+
+function openModal(id) {
+    selectedID = id;
+    let student = students.find(s => s.id === id);
+    let totalFees = student.semesterFees.total + student.otherFees.total;
+    let totalPaid = student.semesterFees.paid + student.otherFees.paid;
+
+    document.getElementById("studentName").innerText = student.name;
+    document.getElementById("displayTotal").innerText = totalFees;
+    document.getElementById("newPaid").value = totalPaid;
+
+    let modal = new bootstrap.Modal(document.getElementById("updateModal"));
+    modal.show();
+}
+
+function saveUpdate() {
+    let newTotalPaid = parseInt(document.getElementById("newPaid").value);
+    let student = students.find(s => s.id === selectedID);
+    
+    let totalFees = student.semesterFees.total + student.otherFees.total;
+
+    if (newTotalPaid < 0 || newTotalPaid > totalFees) {
+        alert("Invalid amount! Cannot be more than total fees.");
+        return;
+    }
+
+   
+    if (newTotalPaid <= student.semesterFees.total) {
+        student.semesterFees.paid = newTotalPaid;
+        student.otherFees.paid = 0;
+    } else {
+        student.semesterFees.paid = student.semesterFees.total;
+        student.otherFees.paid = newTotalPaid - student.semesterFees.total;
+    }
+
+    
+    localStorage.setItem("schoolFeesData", JSON.stringify(students));
+    
+    renderTable();
+    alert("Fees updated successfully!");
+    bootstrap.Modal.getInstance(document.getElementById("updateModal")).hide();
+}
+
+renderTable();
+</script>
+</body>
+</html>

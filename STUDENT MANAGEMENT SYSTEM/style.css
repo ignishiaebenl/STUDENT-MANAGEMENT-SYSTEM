@@ -1,0 +1,138 @@
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f3f3;
+    display: flex;
+    height: 100vh;
+}
+
+
+.sidebar {
+    width: 350px;
+    height: 1050px;
+    background: #ffffff;
+    border-right: 1px solid #ccc;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+.menu-title {
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 20px;
+    background: #e9ecef;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+
+.submenu div {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f7f7f7;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submenu div:hover {
+    background: #007bff;
+    color: white;
+}
+
+.content {
+    flex: 1;
+    padding: 40px;
+}
+
+
+.card {
+    background-image: url("workforce-education-300x195.jpeg ");
+    background: white;
+    width: 988px; 
+    height: 900px;          
+    padding: 60px;          
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+    margin: 40px auto;
+}
+
+.card h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.card p {
+    font-size: 20spx;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+
+.btn {
+    background: gray;
+    color: black;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.btn.green { background: gray; }
+.hidden { display: none; }
+
+.success {
+    color: green;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    box-shadow: 4px 0 8px rgba(0,0,0,0.1);
+}
+
+.menu-item {
+    background: #2f2f3f;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-item:hover {
+    background: #505062;
+}
+
+
+.content {
+    background: #f5f6fa;
+}
+
+
+.card {
+    border-radius: 12px !important;
+}
+
+
+table {
+    font-size: 15px;
+}
+
+table th {
+    font-weight: bold;
+}
+
+
+.btn-sm {
+    padding: 5px 12px;
+}

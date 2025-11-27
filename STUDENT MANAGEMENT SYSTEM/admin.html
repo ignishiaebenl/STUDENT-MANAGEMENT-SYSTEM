@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    
+    
+  
+</head>
+
+<body>
+
+<div class="d-flex">
+
+    
+    <div class="sidebar bg-dark text-white p-4">
+
+        <h3 class="text-center mb-4">Admin Panel</h3>
+
+        <div class="menu-item" onclick="loadStudents()">📚 All Students</div>
+        <div class="menu-item" onclick="loadRequests()">📩 Requests</div>
+       <div class="menu-item" onclick="openPage('admin-attenda.html')">🗓 Attendance</div>
+        <div class="menu-item" onclick="openPage('semesteradmin.html')">🗓 semester updates</div>
+
+
+        
+        <div class="menu-item" onclick="openPage('feesadmin.html')">Fees</div>
+
+        <div class="menu-item" onclick="openPage('academicadmin.html')">📊 academicNotes</div>
+        <div class="menu-item" onclick="logout()">Logout</div>
+    </div>
+
+    
+    <div class="content flex-grow-1 p-4" id="contentArea">
+
+        <h2>Welcome Admin</h2>
+        <p>Select an option from the left menu.</p>
+
+    </div>
+
+</div>
+<script>
+   
+function openPage(page) {
+    window.location.href = page;
+}
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+}
+
+
+    const students = {
+
+    jeeva: {
+        name: "Jeeva Kumar",
+        regno: "2025CS101",
+        dob: "12-07-2005",
+        gender: "Male",
+        blood: "B+",
+        department: "Computer Science and Engineering",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc Computer Science",
+        section: "A",
+        admissionNo: "ADM2025C101",
+        phone: "98765 22110",
+        aadhar: "4523 8890 1123",
+        email: "jeeva.kumar@example.com",
+        address: "21, Green Garden Street",
+        city: "Chennai",
+        state: "Tamil Nadu",
+        pincode: "600041"
+    },
+
+    ignishia: {
+        name: "Ignishia Priya",
+        regno: "2025CS102",
+        dob: "05-03-2006",
+        gender: "Female",
+        blood: "A+",
+        department: "Information Technology",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc Information Technology",
+        section: "A",
+        admissionNo: "ADM2025I102",
+        phone: "98760 45521",
+        aadhar: "4411 9988 2211",
+        email: "ignishia.priya@example.com",
+        address: "9, Lake View Colony",
+        city: "Coimbatore",
+        state: "Tamil Nadu",
+        pincode: "641002"
+    },
+
+    jeevitha: {
+        name: "Jeevitha R",
+        regno: "2025CS103",
+        dob: "25-11-2005",
+        gender: "Female",
+        blood: "O+",
+        department: "Computer Science Engineering",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Tech CSE",
+        section: "B",
+        admissionNo: "ADM2025C103",
+        phone: "90032 11245",
+        aadhar: "7890 1123 5544",
+        email: "jeevitha.r@example.com",
+        address: "14, Rose Garden",
+        city: "Salem",
+        state: "Tamil Nadu",
+        pincode: "636007"
+    },
+
+    aayush: {
+        name: "Aayush Raj",
+        regno: "2025CS104",
+        dob: "15-08-2006",
+        gender: "Male",
+        blood: "O+",
+        department: "Computer Science and Engineering",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc Computer Science",
+        section: "A",
+        admissionNo: "ADM2025C104",
+        phone: "98765 44321",
+        aadhar: "4532 7789 2234",
+        email: "aayush.raj@example.com",
+        address: "Flat No. 14B, Sunrise Apartments",
+        city: "Chennai",
+        state: "Tamil Nadu",
+        pincode: "600042"
+    },
+
+    kannan: {
+        name: "Kannan M",
+        regno: "2025ME105",
+        dob: "09-01-2005",
+        gender: "Male",
+        blood: "B-",
+        department: "Mechanical Engineering",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.E Mechanical",
+        section: "C",
+        admissionNo: "ADM2025M105",
+        phone: "90012 34456",
+        aadhar: "5521 7789 3311",
+        email: "kannan.m@example.com",
+        address: "10, Gandhi Road",
+        city: "Madurai",
+        state: "Tamil Nadu",
+        pincode: "625002"
+    },
+
+    vedha: {
+        name: "Vedha Lakshmi",
+        regno: "2025EC106",
+        dob: "02-06-2006",
+        gender: "Female",
+        blood: "AB+",
+        department: "Electronics and Communication Engineering",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.E ECE",
+        section: "A",
+        admissionNo: "ADM2025E106",
+        phone: "90901 22114",
+        aadhar: "6678 9933 5522",
+        email: "vedha.lakshmi@example.com",
+        address: "38, Royal Residency",
+        city: "Thanjavur",
+        state: "Tamil Nadu",
+        pincode: "613005"
+    },
+
+    kanniha: {
+        name: "Kanniha S",
+        regno: "2025IT107",
+        dob: "18-12-2005",
+        gender: "Female",
+        blood: "A-",
+        department: "Information Technology",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc IT",
+        section: "B",
+        admissionNo: "ADM2025I107",
+        phone: "91234 56780",
+        aadhar: "4433 1122 9090",
+        email: "kanniha.s@example.com",
+        address: "55, Temple Road",
+        city: "Trichy",
+        state: "Tamil Nadu",
+        pincode: "620001"
+    },
+
+    kanishka: {
+        name: "Kanishka Devi",
+        regno: "2025CS108",
+        dob: "20-05-2006",
+        gender: "Female",
+        blood: "B+",
+        department: "Computer Science and Engineering",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Tech CSE",
+        section: "A",
+        admissionNo: "ADM2025C108",
+        phone: "90943 22119",
+        aadhar: "7766 5533 2211",
+        email: "kanishka.devi@example.com",
+        address: "12, Lotus Street",
+        city: "Erode",
+        state: "Tamil Nadu",
+        pincode: "638001"
+    },
+
+    dhanisha: {
+        name: "Dhanisha P",
+        regno: "2025EC109",
+        dob: "29-04-2006",
+        gender: "Female",
+        blood: "O-",
+        department: "ECE",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Tech ECE",
+        section: "B",
+        admissionNo: "ADM2025E109",
+        phone: "82455 99001",
+        aadhar: "7878 6543 2211",
+        email: "dhanisha.p@example.com",
+        address: "8, Lake View Road",
+        city: "Tirunelveli",
+        state: "Tamil Nadu",
+        pincode: "627002"
+    },
+
+    srinithi: {
+        name: "Srinithi R",
+        regno: "2025IT110",
+        dob: "03-09-2005",
+        gender: "Female",
+        blood: "AB-",
+        department: "Information Technology",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc IT",
+        section: "A",
+        admissionNo: "ADM2025I110",
+        phone: "76549 12345",
+        aadhar: "9911 2244 5577",
+        email: "srinithi.r@example.com",
+        address: "45, Park Avenue",
+        city: "Chennai",
+        state: "Tamil Nadu",
+        pincode: "600040"
+    },
+
+    bhoomika: {
+        name: "Bhoomika Shree",
+        regno: "2025CS111",
+        dob: "17-02-2006",
+        gender: "Female",
+        blood: "B+",
+        department: "Computer Science",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc CS",
+        section: "B",
+        admissionNo: "ADM2025C111",
+        phone: "93456 88901",
+        aadhar: "3322 4455 7788",
+        email: "bhoomika.shree@example.com",
+        address: "3, Sunrise Colony",
+        city: "Vellore",
+        state: "Tamil Nadu",
+        pincode: "632001"
+    },
+
+    suganthani: {
+        name: "Suganthani M",
+        regno: "2025EC112",
+        dob: "11-10-2005",
+        gender: "Female",
+        blood: "A+",
+        department: "ECE",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc Electronics",
+        section: "C",
+        admissionNo: "ADM2025E112",
+        phone: "90876 54321",
+        aadhar: "4455 6677 2211",
+        email: "suganthani.m@example.com",
+        address: "19, Golden Park",
+        city: "Salem",
+        state: "Tamil Nadu",
+        pincode: "636009"
+    },
+
+    vijay: {
+        name: "Vijay R",
+        regno: "2025ME113",
+        dob: "10-01-2005",
+        gender: "Male",
+        blood: "O+",
+        department: "Mechanical Engineering",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.E Mechanical",
+        section: "A",
+        admissionNo: "ADM2025M113",
+        phone: "90012 98877",
+        aadhar: "5566 7788 9911",
+        email: "vijay.r@example.com",
+        address: "5, West Cross Street",
+        city: "Tirupur",
+        state: "Tamil Nadu",
+        pincode: "641601"
+    },
+
+    anjel: {
+        name: "Anjel Catherine",
+        regno: "2025IT114",
+        dob: "14-06-2006",
+        gender: "Female",
+        blood: "B-",
+        department: "Information Technology",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc IT",
+        section: "B",
+        admissionNo: "ADM2025I114",
+        phone: "93456 33112",
+        aadhar: "8811 2233 5544",
+        email: "anjel.catherine@example.com",
+        address: "24, Church Street",
+        city: "Chennai",
+        state: "Tamil Nadu",
+        pincode: "600029"
+    },
+
+    subha: {
+        name: "Subha Lakshmi",
+        regno: "2025CS115",
+        dob: "27-10-2005",
+        gender: "Female",
+        blood: "A+",
+        department: "Computer Science",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc CS",
+        section: "A",
+        admissionNo: "ADM2025C115",
+        phone: "98001 22334",
+        aadhar: "2233 4455 6677",
+        email: "subha.lakshmi@example.com",
+        address: "18, Flower Street",
+        city: "Thiruvannamalai",
+        state: "Tamil Nadu",
+        pincode: "606601"
+    },
+
+    nehasree: {
+        name: "Neha Sree",
+        regno: "2025EC116",
+        dob: "09-04-2006",
+        gender: "Female",
+        blood: "AB+",
+        department: "ECE",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Tech ECE",
+        section: "A",
+        admissionNo: "ADM2025E116",
+        phone: "76655 44221",
+        aadhar: "3344 5566 7788",
+        email: "neha.sree@example.com",
+        address: "9, Central Avenue",
+        city: "Coimbatore",
+        state: "Tamil Nadu",
+        pincode: "641004"
+    },
+
+    charmee: {
+        name: "Charmee V",
+        regno: "2025IT117",
+        dob: "22-11-2005",
+        gender: "Female",
+        blood: "B+",
+        department: "Information Technology",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc IT",
+        section: "C",
+        admissionNo: "ADM2025I117",
+        phone: "95501 22347",
+        aadhar: "9988 7766 5544",
+        email: "charmee.v@example.com",
+        address: "44, Blue Sky Apartments",
+        city: "Chennai",
+        state: "Tamil Nadu",
+        pincode: "600050"
+    },
+
+    preshaa: {
+        name: "Preshaa Devi",
+        regno: "2025CS118",
+        dob: "16-08-2006",
+        gender: "Female",
+        blood: "O+",
+        department: "Computer Science",
+        year: "1st Year",
+        semester: "Semester 2",
+        program: "B.Sc Computer Science",
+        section: "A",
+        admissionNo: "ADM2025C118",
+        phone: "94456 23012",
+        aadhar: "5500 2244 3311",
+        email: "preshaa.devi@example.com",
+        address: "Flat No. 6C, Galaxy Enclave",
+        city: "Chennai",
+        state: "Tamil Nadu",
+        pincode: "600048"
+    }
+
+};
+
+
+   
+
+
+
+
+function loadStudents() {
+    let html = `
+        <div class="card shadow p-4">
+        <h3 class="mb-3">All Students</h3>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Reg No</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    for (let id in students) {
+        let s = students[id];
+
+        html += `
+            <tr>
+                <td>${s.name}</td>
+                <td>${s.regno}</td>
+                <td>${s.department}</td>
+                <td>${s.year}</td>
+                <td>${s.phone}</td>
+                <td>
+                    <button class="btn btn-primary btn-sm" onclick="viewStudent('${id}')">View</button>
+                </td>
+            </tr>`;
+    }
+
+    html += `</tbody></table></div>`;
+
+    document.getElementById("contentArea").innerHTML = html;
+}
+
+
+
+function viewStudent(id) {
+    let s = students[id];
+
+    document.getElementById("contentArea").innerHTML = `
+        <div class="card shadow-lg p-5">
+            <h2>${s.name}</h2>
+            <hr>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Register No:</strong> ${s.regno}</p>
+                    <p><strong>DOB:</strong> ${s.dob}</p>
+                    <p><strong>Gender:</strong> ${s.gender}</p>
+                    <p><strong>Blood Group:</strong> ${s.blood}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <p><strong>Department:</strong> ${s.department}</p>
+                    <p><strong>Year:</strong> ${s.year}</p>
+                    <p><strong>Program:</strong> ${s.program}</p>
+                    <p><strong>Section:</strong> ${s.section}</p>
+                </div>
+            </div>
+
+            <p><strong>Phone:</strong> ${s.phone}</p>
+            <p><strong>Email:</strong> ${s.email}</p>
+
+            <hr>
+            <button class="btn btn-secondary" onclick="loadStudents()">Back</button>
+        </div>
+    `;
+}
+
+
+
+function loadRequests() {
+    let reqs = JSON.parse(localStorage.getItem("requests")) || [];
+
+    if (reqs.length === 0) {
+        document.getElementById("contentArea").innerHTML =
+            `<div class='card p-4 shadow'><h3>No Requests Found</h3></div>`;
+        return;
+    }
+
+    let html = `
+        <div class="card p-4 shadow">
+        <h3>Student Profile Update Requests</h3>
+        <table class="table table-bordered mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Student</th>
+                    <th>Field</th>
+                    <th>New Value</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    reqs.forEach((r, i) => {
+        html += `
+        <tr>
+            <td>${r.student}</td>
+            <td>${r.field}</td>
+            <td>${r.newValue}</td>
+            <td>${r.status}</td>
+            <td>
+                <button class="btn btn-success btn-sm" onclick="approve(${i})">Approve</button>
+                <button class="btn btn-danger btn-sm" onclick="deny(${i})">Deny</button>
+            </td>
+        </tr>`;
+    });
+
+    html += "</tbody></table></div>";
+
+    document.getElementById("contentArea").innerHTML = html;
+}
+
+
+
+function approve(i) {
+    let req = JSON.parse(localStorage.getItem("requests")) || [];
+
+    let r = req[i];
+    students[r.student][r.field] = r.newValue;
+    req[i].status = "Approved";
+
+    localStorage.setItem("requests", JSON.stringify(req));
+    alert("Approved!");
+    loadRequests();
+}
+
+
+
+function deny(i) {
+    let req = JSON.parse(localStorage.getItem("requests")) || [];
+    req[i].status = "Denied";
+
+    localStorage.setItem("requests", JSON.stringify(req));
+    alert("Denied!");
+    loadRequests();
+}
+
+</script>
+
+</body>
+</html>
